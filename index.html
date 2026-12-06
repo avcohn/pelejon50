@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הפלז'ון חוגג 50 בברלין | TZAHI'S 50TH · BERLIN 2027</title>
+<meta name="description" content="הפלז'ון חוגג 50 בברלין — TZAHI'S 50TH | BERLIN 2027 · 50 YEARS - PERFECTLY ROASTED">
+<meta name="theme-color" content="#14100D">
+<meta property="og:title" content="הפלז'ון חוגג 50 בברלין">
+<meta property="og:description" content="TZAHI'S 50TH | BERLIN 2027 · 50 YEARS - PERFECTLY ROASTED">
+<meta property="og:image" content="assets/berlin-hero.webp">
+<link rel="icon" type="image/webp" href="assets/tzahi50-logo.webp">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#14100D; --black-2:#1E1813; --black-3:#2A211A;
+  --burgundy:#801C16; --burgundy-d:#5E120E;
+  --gold:#E8B34E; --gold-l:#F3CF85; --gold-d:#B9862C;
+  --cream:#F9E8BD; --orange:#EC792D;
+  --line:rgba(232,179,78,.28);
+  --glass:rgba(42,33,26,.62);
+  --radius:18px;
+  --he:"Heebo",system-ui,sans-serif;
+  --he-serif:"Frank Ruhl Libre","Heebo",serif;
+  --en:"Playfair Display",Georgia,serif;
+  --nav-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{
+  font-family:var(--he);color:var(--cream);line-height:1.6;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,rgba(236,121,45,.16),transparent 60%),
+    radial-gradient(900px 500px at 0% 30%,rgba(128,28,22,.28),transparent 60%),
+    radial-gradient(800px 600px at 100% 90%,rgba(232,179,78,.10),transparent 60%),
+    var(--black);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;height:var(--nav-h);
+  background:rgba(20,16,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav .container{height:100%;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.brand img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font-family:var(--he-serif);font-weight:900;font-size:1.02rem;color:var(--cream)}
+.brand-text small{font-family:var(--en);font-size:.66rem;letter-spacing:.14em;color:var(--gold)}
+.nav-links{display:flex;gap:4px;margin-inline-start:auto;list-style:none}
+.nav-links a{
+  text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;color:var(--cream);opacity:.85;
+  transition:.2s;
+}
+.nav-links a:hover,.nav-links a.active{background:rgba(232,179,78,.14);color:var(--gold-l);opacity:1}
+.menu-btn{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--gold);
+  width:42px;height:42px;border-radius:12px;font-size:1.3rem;cursor:pointer}
+@media (max-width:920px){
+  .menu-btn{display:grid;place-items:center}
+  .nav-links{
+    position:fixed;inset:var(--nav-h) 0 auto 0;flex-direction:column;gap:0;padding:8px 16px 16px;
+    background:rgba(20,16,13,.97);border-bottom:1px solid var(--line);
+    transform:translateY(-120%);transition:transform .3s ease;
+  }
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:13px 10px;border-radius:10px;font-size:1.02rem}
+}
+
+/* ---------- HERO ---------- */
+.hero{padding:22px 0 10px}
+.hero-frame{
+  position:relative;border-radius:22px;padding:6px;
+  background:linear-gradient(135deg,var(--gold-l),var(--gold-d) 35%,var(--burgundy) 70%,var(--gold));
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 60px -10px rgba(236,121,45,.35);
+}
+.hero-frame img{width:100%;height:auto;aspect-ratio:1536/1024;border-radius:17px;background:var(--black-2)}
+.hero-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;
+  margin-top:18px;text-align:center;
+}
+.hero-strip .en{font-family:var(--en);font-weight:800;letter-spacing:.18em;font-size:clamp(.95rem,2.6vw,1.25rem);color:var(--gold)}
+.hero-strip .sep{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.hero-strip .slogan{font-family:var(--en);font-style:italic;font-weight:600;color:var(--cream);font-size:clamp(.9rem,2.4vw,1.1rem);opacity:.9}
+
+/* ---------- SECTIONS ---------- */
+section{padding:56px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-family:var(--en);font-size:.74rem;letter-spacing:.3em;
+  color:var(--gold);text-transform:uppercase;
+}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:var(--gold);opacity:.6}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head h2{
+  font-family:var(--he-serif);font-weight:900;font-size:clamp(1.6rem,4.6vw,2.5rem);line-height:1.2;margin-top:10px;
+  background:linear-gradient(180deg,var(--cream),var(--gold-l) 60%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sec-head p{margin-top:8px;opacity:.78;font-size:1rem}
+.card{
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(249,232,189,.06);
+}
+.divider{height:1px;width:min(560px,80%);margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+
+/* ---------- COUNTDOWN ---------- */
+.countdown{padding:28px 18px;text-align:center;position:relative;overflow:hidden}
+.countdown::before{
+  content:"";position:absolute;inset:-40% -10% auto;height:200px;
+  background:radial-gradient(closest-side,rgba(236,121,45,.25),transparent);pointer-events:none;
+}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto;direction:rtl}
+.cd-box{
+  border-radius:14px;padding:14px 4px 10px;background:linear-gradient(180deg,rgba(128,28,22,.55),rgba(20,16,13,.75));
+  border:1px solid var(--line);
+}
+.cd-num{font-family:var(--en);font-weight:800;font-size:clamp(1.8rem,8vw,3.2rem);line-height:1;color:var(--gold-l);
+  font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(232,179,78,.35)}
+.cd-lbl{font-size:.82rem;margin-top:6px;opacity:.8}
+.cd-date{margin-top:18px;font-size:.98rem;color:var(--cream);opacity:.85}
+.cd-date b{color:var(--gold)}
+.cd-done{font-family:var(--he-serif);font-size:1.6rem;font-weight:900;color:var(--gold)}
+
+/* ---------- QUICK FACTS ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.fact{padding:16px;text-align:center}
+.fact .ic{font-size:1.5rem}
+.fact .k{font-size:.78rem;opacity:.7;margin-top:4px}
+.fact .v{font-weight:700;color:var(--gold-l);margin-top:2px}
+@media (max-width:720px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- BIRTHDAY DINNER ---------- */
+.dinner{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px;
+  background:
+    radial-gradient(500px 300px at 20% 50%,rgba(236,121,45,.18),transparent 70%),
+    linear-gradient(160deg,rgba(128,28,22,.6),rgba(20,16,13,.85));
+}
+.dinner-logo{position:relative;display:grid;place-items:center}
+.dinner-logo::before{
+  content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(232,179,78,.35),transparent);filter:blur(10px);
+  animation:glow 4s ease-in-out infinite;
+}
+.dinner-logo img{position:relative;width:min(380px,100%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@keyframes glow{50%{transform:scale(1.08);opacity:.75}}
+.dinner h2.en-title{
+  font-family:var(--en);font-weight:800;font-size:clamp(1.5rem,4.2vw,2.4rem);line-height:1.15;letter-spacing:.02em;
+  color:var(--gold-l);direction:ltr;text-align:right;
+}
+.dinner .lead{margin-top:10px;font-size:1.05rem;opacity:.9}
+.dinner-meta{list-style:none;margin-top:18px;display:grid;gap:10px}
+.dinner-meta li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(20,16,13,.45);border:1px solid var(--line)}
+.dinner-meta .ic{font-size:1.2rem;line-height:1.4}
+.dinner-meta .k{font-size:.78rem;opacity:.7}
+.dinner-meta .v{font-weight:600}
+.roast{margin-top:18px}
+.roast-top{display:flex;justify-content:space-between;font-size:.82rem;opacity:.85;margin-bottom:6px}
+.roast-bar{height:10px;border-radius:999px;background:rgba(249,232,189,.12);overflow:hidden}
+.roast-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--orange),var(--burgundy));transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:820px){
+  .dinner{grid-template-columns:1fr;padding:22px;text-align:center}
+  .dinner h2.en-title{text-align:center}
+  .dinner-meta li{text-align:right}
+  .dinner-logo{order:-1}
+  .dinner-logo img{width:min(260px,80%)}
+}
+
+/* ---------- ITINERARY ---------- */
+.it-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.day-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;flex:1}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{
+  flex-shrink:0;border:1px solid var(--line);background:rgba(42,33,26,.6);color:var(--cream);
+  padding:9px 16px;border-radius:999px;cursor:pointer;font-family:var(--he);font-size:.92rem;transition:.2s;text-align:center;
+}
+.day-tab small{display:block;font-size:.72rem;opacity:.7}
+.day-tab.active{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:var(--black);border-color:var(--gold);font-weight:700}
+.day-tab.active small{opacity:.8}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);
+  padding:10px 16px;border-radius:12px;cursor:pointer;font-family:var(--he);font-size:.92rem;font-weight:500;text-decoration:none;transition:.2s;
+}
+.btn:hover{background:rgba(232,179,78,.12)}
+.btn.solid{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:var(--black);font-weight:700}
+.day-panel{padding:22px}
+.day-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.day-title h3{font-family:var(--he-serif);font-size:1.45rem;font-weight:900;color:var(--gold-l)}
+.day-title span{opacity:.75;font-size:.95rem}
+.timeline{list-style:none;position:relative;padding-inline-start:22px}
+.timeline::before{content:"";position:absolute;inset-block:6px;inset-inline-start:6px;width:2px;background:linear-gradient(var(--gold),var(--burgundy));opacity:.6}
+.tl-item{position:relative;padding:10px 0 14px}
+.tl-item::before{
+  content:"";position:absolute;inset-inline-start:-21px;top:16px;width:12px;height:12px;border-radius:50%;
+  background:var(--black);border:2px solid var(--gold);box-shadow:0 0 10px rgba(232,179,78,.5);
+}
+.tl-item.hl::before{background:var(--orange);border-color:var(--orange)}
+.tl-time{font-family:var(--en);font-weight:600;color:var(--orange);font-size:.92rem;direction:ltr;display:inline-block}
+.tl-title{font-weight:700;font-size:1.06rem}
+.tl-desc{opacity:.82;font-size:.95rem}
+.tl-map{display:inline-flex;gap:6px;margin-top:6px;font-size:.84rem;color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(232,179,78,.5)}
+
+/* ---------- GRID CARDS ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.place{padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,border-color .25s}
+.place:hover{transform:translateY(-3px);border-color:rgba(232,179,78,.6)}
+.place .tag{align-self:flex-start;font-size:.72rem;padding:3px 10px;border-radius:999px;background:rgba(128,28,22,.7);color:var(--cream);border:1px solid rgba(232,179,78,.3)}
+.place h3{font-family:var(--he-serif);font-weight:700;font-size:1.2rem;color:var(--gold-l)}
+.place p{opacity:.82;font-size:.94rem}
+.place .area{font-size:.84rem;opacity:.7}
+.place .links{margin-top:auto;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.place .links a{font-size:.86rem;color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(232,179,78,.5)}
+
+/* ---------- HOTEL ---------- */
+.hotel{display:grid;grid-template-columns:1.2fr 1fr;gap:0;overflow:hidden}
+.hotel-main{padding:24px}
+.hotel-main h3{font-family:var(--he-serif);font-weight:900;font-size:1.6rem;color:var(--gold-l)}
+.hotel-side{padding:24px;background:linear-gradient(160deg,rgba(128,28,22,.55),rgba(20,16,13,.6));border-inline-start:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.kv .k{font-size:.78rem;opacity:.7}
+.kv .v{font-weight:600}
+@media (max-width:760px){.hotel{grid-template-columns:1fr}.hotel-side{border-inline-start:0;border-top:1px solid var(--line)}}
+
+/* ---------- PARTICIPANTS ---------- */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.person{padding:16px 10px;text-align:center}
+.avatar{
+  width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;
+  font-family:var(--he-serif);font-weight:900;font-size:1.5rem;color:var(--black);
+  background:linear-gradient(140deg,var(--gold-l),var(--gold) 55%,var(--orange));
+  box-shadow:0 0 0 3px rgba(20,16,13,.8),0 0 0 4px var(--line);
+}
+.person.star .avatar{background:none;box-shadow:0 0 0 3px var(--gold)}
+.person.star .avatar img{width:100%;height:100%;object-fit:contain}
+.person .nm{font-weight:700}
+.person .rl{font-size:.8rem;opacity:.72}
+
+/* ---------- INFO ---------- */
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.info .card{padding:18px}
+.info h4{color:var(--gold-l);font-size:1.02rem;margin-bottom:4px}
+.info p{font-size:.93rem;opacity:.85}
+
+/* ---------- FOOTER ---------- */
+footer{padding:46px 0 40px;text-align:center;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(128,28,22,.22))}
+footer img{width:130px;margin:0 auto 12px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+footer .he{font-family:var(--he-serif);font-weight:900;font-size:1.3rem}
+footer .en{font-family:var(--en);letter-spacing:.18em;color:var(--gold);font-size:.85rem;margin-top:4px}
+footer .sl{font-family:var(--en);font-style:italic;opacity:.75;font-size:.9rem;margin-top:2px}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dinner-logo::before{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- PRINT ---------- */
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff !important;color:#14100D;font-size:11pt}
+  .nav,.hero,#countdown,#dinner .roast,.no-print,.day-tabs,#places,#people,#info,footer .no-print{display:none !important}
+  .print-only{display:block !important}
+  section{padding:0 0 10mm}
+  .card{background:#fff !important;border:1px solid #d9c49a !important;box-shadow:none !important;backdrop-filter:none !important}
+  .sec-head h2{color:#801C16 !important;-webkit-text-fill-color:#801C16;background:none}
+  .sec-head p,.eyebrow{color:#5a4632}
+  .reveal{opacity:1 !important;transform:none !important}
+  .sec-head{break-after:avoid}
+  .print-head{display:flex !important;align-items:center;gap:14px;border-bottom:2px solid #E8B34E;padding-bottom:8px;margin-bottom:10mm}
+  .print-head img{width:70px}
+  .print-head b{font-family:var(--he-serif);font-size:18pt;color:#801C16;display:block}
+  .print-head span{font-family:var(--en);letter-spacing:.14em;color:#B9862C;font-size:9pt}
+  #dinner .dinner{background:#fff !important;grid-template-columns:1fr 2fr;padding:6mm}
+  .dinner-logo::before{display:none}
+  .dinner-logo img{width:40mm}
+  .dinner h2.en-title,.day-title h3,.hotel-main h3{color:#801C16 !important}
+  .dinner-meta li{background:#fff;border-color:#e6d5ad}
+  .day-panel{display:block !important;break-inside:avoid;margin-bottom:6mm;padding:5mm}
+  .timeline::before{background:#E8B34E}
+  .tl-item::before{background:#fff}
+  .tl-time{color:#801C16}
+  .tl-map{display:none}
+  .hotel-side{background:#fbf3df !important}
+  .print-foot{display:flex !important;justify-content:center;align-items:center;gap:10px;margin-top:6mm;color:#801C16;font-family:var(--en);font-size:9pt;letter-spacing:.12em}
+  .print-foot img{width:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="ניווט ראשי">
+  <div class="container">
+    <a href="#top" class="brand" aria-label="לראש העמוד">
+      <img src="assets/tzahi50-logo.webp" alt="Tzahi's 50th – 50 Years Perfectly Roasted" width="50" height="50">
+      <span class="brand-text"><b>הפלז'ון חוגג 50</b><small>BERLIN 2027</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#countdown">ספירה לאחור</a></li>
+      <li><a href="#dinner">ארוחת יום ההולדת</a></li>
+      <li><a href="#itinerary">התוכנית</a></li>
+      <li><a href="#hotel">המלון</a></li>
+      <li><a href="#places">מסעדות ואטרקציות</a></li>
+      <li><a href="#people">המשתתפים</a></li>
+      <li><a href="#info">מידע שימושי</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- print header -->
+<div class="container print-only">
+  <div class="print-head" style="display:none">
+    <img src="assets/tzahi50-logo.webp" alt="">
+    <div><b>הפלז'ון חוגג 50 בברלין</b><span>TZAHI'S 50TH | BERLIN 2027 · 50 YEARS - PERFECTLY ROASTED</span></div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-frame">
+      <img src="assets/berlin-hero.webp" width="1536" height="1024" fetchpriority="high"
+           alt="הפלז'ון חוגג 50 בברלין — צחי מרים כוסית מול שער ברנדנבורג ומגדל הטלוויזיה בשקיעה">
+    </div>
+    <div class="hero-strip">
+      <span class="en" dir="ltr">TZAHI'S 50TH | BERLIN 2027</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="slogan" dir="ltr">50 Years – Perfectly Roasted</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Countdown</span>
+      <h2>כמה זמן נשאר עד שהפלז'ון כובש את ברלין?</h2>
+    </div>
+    <div class="card countdown reveal">
+      <div id="cdWrap">
+        <div class="cd-grid">
+          <div class="cd-box"><div class="cd-num" id="cdD">--</div><div class="cd-lbl">ימים</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdH">--</div><div class="cd-lbl">שעות</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdM">--</div><div class="cd-lbl">דקות</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdS">--</div><div class="cd-lbl">שניות</div></div>
+        </div>
+      </div>
+      <p class="cd-date" id="cdDate"></p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ BIRTHDAY DINNER ============ -->
+<section id="dinner">
+  <div class="container">
+    <div class="card dinner reveal">
+      <div>
+        <span class="eyebrow">The Birthday Dinner</span>
+        <h2 class="en-title" style="margin-top:10px">50 YEARS - PERFECTLY ROASTED</h2>
+        <p class="lead" id="dinnerLead"></p>
+        <ul class="dinner-meta" id="dinnerMeta"></ul>
+        <div class="roast" aria-label="רמת צלייה">
+          <div class="roast-top"><span>רמת צלייה</span><span dir="ltr">50 / 50 · Perfectly Roasted 🔥</span></div>
+          <div class="roast-bar"><div class="roast-fill" id="roastFill"></div></div>
+        </div>
+      </div>
+      <div class="dinner-logo">
+        <img src="assets/tzahi50-logo.webp" alt="Tzahi's 50th – 50 Years Perfectly Roasted" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ITINERARY ============ -->
+<section id="itinerary">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Itinerary</span>
+      <h2>התוכנית, יום אחרי יום</h2>
+    </div>
+    <div class="it-toolbar no-print">
+      <div class="day-tabs" id="dayTabs" role="tablist"></div>
+      <button class="btn solid" id="printBtn" type="button">🖨️ הדפסת המסלול</button>
+    </div>
+    <div id="dayPanels"></div>
+  </div>
+</section>
+
+<!-- ============ HOTEL ============ -->
+<section id="hotel">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Home Base</span>
+      <h2>המלון</h2>
+    </div>
+    <div class="card hotel reveal" id="hotelCard"></div>
+  </div>
+</section>
+
+<!-- ============ PLACES ============ -->
+<section id="places">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Eat · Drink · Explore</span>
+      <h2>מסעדות, ברים ואטרקציות</h2>
+    </div>
+    <h3 class="reveal" style="font-family:var(--he-serif);color:var(--gold);margin:0 4px 12px;font-size:1.25rem">🍽️ מסעדות וברים</h3>
+    <div class="grid" id="restaurants"></div>
+    <h3 class="reveal" style="font-family:var(--he-serif);color:var(--gold);margin:30px 4px 12px;font-size:1.25rem">🏛️ אטרקציות</h3>
+    <div class="grid" id="attractions"></div>
+  </div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section id="people">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Crew</span>
+      <h2>מי בא לחגוג?</h2>
+    </div>
+    <div class="people" id="peopleGrid"></div>
+  </div>
+</section>
+
+<!-- ============ INFO ============ -->
+<section id="info">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2>מידע שימושי</h2>
+    </div>
+    <div class="info" id="infoGrid"></div>
+  </div>
+</section>
+
+<div class="container print-only">
+  <div class="print-foot" style="display:none"><img src="assets/tzahi50-logo.webp" alt=""><span>TZAHI'S 50TH | BERLIN 2027 · 50 YEARS - PERFECTLY ROASTED</span></div>
+</div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <img src="assets/tzahi50-logo.webp" alt="Tzahi's 50th" loading="lazy">
+    <div class="he">הפלז'ון חוגג 50 בברלין</div>
+    <div class="en" dir="ltr">TZAHI'S 50TH | BERLIN 2027</div>
+    <div class="sl" dir="ltr">50 Years – Perfectly Roasted</div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — כל התוכן של האתר מרוכז כאן. ערכים שמסומנים TODO ממתינים לפרטים.
+   ===================================================================== */
+const CONFIG = {
+  // TODO: תאריך ושעת יציאה (שעון ישראל). עד שיעודכן — תאריך זמני.
+  departure: "2027-05-20T06:00:00+03:00",
+  departureLabel: "המראה מנתב\"ג",
+  tripDays: 4,
+
+  facts: [
+    { ic:"🗓️", k:"תאריכים",   v:"TODO" },
+    { ic:"✈️", k:"טיסה",       v:"TODO" },
+    { ic:"🏨", k:"מלון",       v:"TODO" },
+    { ic:"🥂", k:"חוגגים",     v:"auto" }   // auto = מספר המשתתפים מהרשימה
+  ],
+
+  dinner: {
+    lead: "ערב אחד, שולחן אחד, וצחי אחד שהגיע לרמת הצלייה המושלמת.",
+    venue: "TODO — המסעדה תוכרז בקרוב",
+    when:  "TODO — ערב יום ההולדת",
+    dress: "Berlin Chic — שחור, נגיעות זהב",
+    note:  "ההרמה לכוסית — באחריות כל המשתתפים"
+  },
+
+  // תוכנית יומית. hl:true = אירוע מודגש. map = טקסט לחיפוש בגוגל מפות.
+  days: [
+    { title:"נחיתה ופתיחה חגיגית", items:[
+      { time:"TODO", title:"נחיתה בברלין (BER)", desc:"איסוף מזוודות והעברה למלון" },
+      { time:"TODO", title:"צ'ק-אין במלון", desc:"" },
+      { time:"ערב",  title:"כוסית פתיחה", desc:"הרמה ראשונה לכבוד הפלז'ון", hl:true }
+    ]},
+    { title:"ברלין הקלאסית", items:[
+      { time:"בוקר", title:"שער ברנדנבורג", desc:"התמונה הקבוצתית הרשמית", map:"Brandenburger Tor Berlin" },
+      { time:"",     title:"כיפת הרייכסטאג", desc:"דורש הרשמה מראש באתר הבונדסטאג", map:"Reichstag Kuppel Berlin" },
+      { time:"צהריים", title:"TODO", desc:"" },
+      { time:"ערב", title:"TODO", desc:"" }
+    ]},
+    { title:"יום ההולדת 🎂", items:[
+      { time:"בוקר", title:"TODO", desc:"" },
+      { time:"ערב",  title:"50 YEARS - PERFECTLY ROASTED", desc:"ארוחת יום ההולדת החגיגית", hl:true }
+    ]},
+    { title:"פרידה מברלין", items:[
+      { time:"בוקר", title:"East Side Gallery", desc:"סיבוב אחרון לאורך החומה", map:"East Side Gallery Berlin" },
+      { time:"TODO", title:"צ'ק-אאוט ונסיעה לשדה", desc:"" },
+      { time:"TODO", title:"טיסה הביתה", desc:"" }
+    ]}
+  ],
+
+  hotel: {
+    name: "TODO — שם המלון",
+    desc: "הבסיס שלנו בברלין.",
+    address: "TODO",
+    checkin: "TODO", checkout: "TODO",
+    phone: "", site: "", map: ""
+  },
+
+  restaurants: [
+    { tag:"ארוחת יום ההולדת", name:"TODO", area:"", desc:"יוכרז בקרוב", map:"" },
+    { tag:"בר גג", name:"Monkey Bar", area:"שרלוטנבורג · Bikini Berlin", desc:"קוקטיילים עם תצפית על גן החיות והעיר", map:"Monkey Bar Berlin" },
+    { tag:"ברלינאי", name:"Curry 36", area:"קרויצברג", desc:"קארי־וורסט — חובה ברלינאית", map:"Curry 36 Berlin" }
+  ],
+
+  attractions: [
+    { tag:"חובה", name:"שער ברנדנבורג", area:"מיטה", desc:"הסמל של ברלין — והרקע של הבאנר שלנו", map:"Brandenburger Tor" },
+    { tag:"תצפית", name:"כיפת הרייכסטאג", area:"מיטה", desc:"כניסה חינם בהרשמה מראש", map:"Reichstag Kuppel" },
+    { tag:"תצפית", name:"מגדל הטלוויזיה", area:"אלכסנדרפלאץ", desc:"התצפית הגבוהה בעיר", map:"Berliner Fernsehturm" },
+    { tag:"היסטוריה", name:"East Side Gallery", area:"פרידריכסהיין", desc:"הקטע הארוך ביותר ששרד מהחומה, מכוסה ציורי קיר", map:"East Side Gallery" }
+  ],
+
+  // star:true = חתן השמחה
+  people: [
+    { name:"צחי", role:"הפלז'ון · חתן השמחה", star:true }
+    // TODO: { name:"...", role:"..." },
+  ],
+
+  info: [
+    { h:"💶 מטבע", p:"אירו (€). כרטיסי אשראי מתקבלים ברוב המקומות, אבל כדאי מזומן קטן לקיוסקים ולמסעדות ותיקות." },
+    { h:"🚇 תחבורה", p:"U-Bahn, S-Bahn וחשמליות. כרטיס אזורים AB מכסה את העיר; לשדה התעופה BER צריך גם אזור C." },
+    { h:"🔌 חשמל", p:"שקע אירופאי Type F, 230V." },
+    { h:"🕐 שעון", p:"שעה אחת אחורה משעון ישראל." },
+    { h:"📞 חירום", p:"112 — מספר החירום האירופי." }
+  ]
+};
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/^TODO$/,"יעודכן בקרוב").replace(/^TODO\s*—\s*/,"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const pad = n => String(n).padStart(2,"0");
+const heDate = d => d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const start = new Date(CONFIG.departure);
+
+/* ---- countdown ---- */
+function tick(){
+  const diff = start - new Date();
+  if (diff <= 0){
+    $("#cdWrap").innerHTML = '<div class="cd-done">הפלז\'ון כבר בברלין! 🥂</div>';
+    return clearInterval(timer);
+  }
+  const s = Math.floor(diff/1000);
+  $("#cdD").textContent = Math.floor(s/86400);
+  $("#cdH").textContent = pad(Math.floor(s%86400/3600));
+  $("#cdM").textContent = pad(Math.floor(s%3600/60));
+  $("#cdS").textContent = pad(s%60);
+}
+$("#cdDate").innerHTML = `${esc(CONFIG.departureLabel)}: <b>${esc(heDate(start))}</b>`;
+tick(); const timer = setInterval(tick,1000);
+
+/* ---- facts ---- */
+$("#facts").innerHTML = CONFIG.facts.map(f => `
+  <div class="card fact reveal"><div class="ic">${f.ic}</div><div class="k">${esc(f.k)}</div>
+  <div class="v">${esc(f.v==="auto" ? CONFIG.people.length : f.v)}</div></div>`).join("");
+
+/* ---- dinner ---- */
+const D = CONFIG.dinner;
+$("#dinnerLead").textContent = D.lead;
+$("#dinnerMeta").innerHTML = [["📍","המקום",D.venue],["🕗","מתי",D.when],["🎩","קוד לבוש",D.dress],["🥂","שימו לב",D.note]]
+  .filter(r=>r[2]).map(([ic,k,v])=>`<li><span class="ic">${ic}</span><div><div class="k">${k}</div><div class="v">${esc(v)}</div></div></li>`).join("");
+
+/* ---- itinerary ---- */
+function dayDate(i){ const d = new Date(start); d.setDate(d.getDate()+i); return d; }
+$("#dayTabs").innerHTML = CONFIG.days.map((d,i)=>`
+  <button class="day-tab${i?"":" active"}" role="tab" data-i="${i}" aria-selected="${!i}">
+    יום ${i+1}<small>${dayDate(i).toLocaleDateString("he-IL",{day:"numeric",month:"numeric"})}</small></button>`).join("");
+$("#dayPanels").innerHTML = CONFIG.days.map((d,i)=>`
+  <div class="card day-panel" data-i="${i}" ${i?'style="display:none"':''}>
+    <div class="day-title"><h3>יום ${i+1} · ${esc(d.title)}</h3><span>${esc(heDate(dayDate(i)))}</span></div>
+    <ul class="timeline">${d.items.map(it=>`
+      <li class="tl-item${it.hl?" hl":""}">
+        ${it.time?`<span class="tl-time">${esc(it.time)}</span>`:""}
+        <div class="tl-title">${esc(it.title)}</div>
+        ${it.desc?`<div class="tl-desc">${esc(it.desc)}</div>`:""}
+        ${it.map?`<a class="tl-map" href="${mapUrl(it.map)}" target="_blank" rel="noopener">📍 פתיחה במפה</a>`:""}
+      </li>`).join("")}</ul>
+  </div>`).join("");
+$("#dayTabs").addEventListener("click", e=>{
+  const b = e.target.closest(".day-tab"); if(!b) return;
+  document.querySelectorAll(".day-tab").forEach(t=>{t.classList.toggle("active",t===b);t.setAttribute("aria-selected",t===b)});
+  document.querySelectorAll(".day-panel").forEach(p=>p.style.display = p.dataset.i===b.dataset.i ? "" : "none");
+});
+$("#printBtn").addEventListener("click",()=>window.print());
+
+/* ---- hotel ---- */
+const H = CONFIG.hotel;
+$("#hotelCard").innerHTML = `
+  <div class="hotel-main">
+    <h3>${esc(H.name)}</h3><p style="margin-top:8px;opacity:.85">${esc(H.desc)}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px" class="no-print">
+      ${H.map||H.address!=="TODO"?`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(H.map||H.address)}">📍 ניווט</a>`:""}
+      ${H.site?`<a class="btn" target="_blank" rel="noopener" href="${esc(H.site)}">🌐 אתר המלון</a>`:""}
+      ${H.phone?`<a class="btn" href="tel:${esc(H.phone)}">📞 חיוג</a>`:""}
+    </div>
+  </div>
+  <div class="hotel-side">
+    <div class="kv"><div class="k">כתובת</div><div class="v">${esc(H.address)}</div></div>
+    <div class="kv"><div class="k">צ'ק־אין</div><div class="v">${esc(H.checkin)}</div></div>
+    <div class="kv"><div class="k">צ'ק־אאוט</div><div class="v">${esc(H.checkout)}</div></div>
+  </div>`;
+
+/* ---- places ---- */
+const placeCard = p => `
+  <article class="card place reveal">
+    ${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}
+    <h3>${esc(p.name)}</h3>
+    ${p.area?`<div class="area">${esc(p.area)}</div>`:""}
+    ${p.desc?`<p>${esc(p.desc)}</p>`:""}
+    ${p.map?`<div class="links"><a href="${mapUrl(p.map)}" target="_blank" rel="noopener">📍 מפה</a></div>`:""}
+  </article>`;
+$("#restaurants").innerHTML = CONFIG.restaurants.map(placeCard).join("");
+$("#attractions").innerHTML = CONFIG.attractions.map(placeCard).join("");
+
+/* ---- people ---- */
+$("#peopleGrid").innerHTML = CONFIG.people.map(p=>`
+  <div class="card person reveal${p.star?" star":""}">
+    <div class="avatar">${p.star?'<img src="assets/tzahi50-logo.webp" alt="">':esc(p.name.trim()[0]||"?")}</div>
+    <div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role||"")}</div>
+  </div>`).join("");
+
+/* ---- info ---- */
+$("#infoGrid").innerHTML = CONFIG.info.map(i=>`<div class="card reveal"><h4>${esc(i.h)}</h4><p>${esc(i.p)}</p></div>`).join("");
+
+/* ---- nav ---- */
+const links = $("#navLinks"), mb = $("#menuBtn");
+mb.addEventListener("click",()=>{const o=links.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕":"☰"});
+links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");mb.textContent="☰";mb.setAttribute("aria-expanded",false)}});
+const navAs = [...links.querySelectorAll("a")];
+const spy = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting) navAs.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));
+}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>spy.observe(s));
+
+/* ---- reveal + roast meter ---- */
+const rv = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add("in"); rv.unobserve(e.target);
+    if(e.target.closest("#dinner")) $("#roastFill").style.width="100%"; }
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
+
+/* ---- print: show all days ---- */
+window.addEventListener("beforeprint",()=>document.querySelectorAll(".day-panel").forEach(p=>p.dataset.prev=p.style.display));
+window.addEventListener("afterprint",()=>document.querySelectorAll(".day-panel").forEach(p=>p.style.display=p.dataset.prev));
+</script>
+</body>
+</html>
