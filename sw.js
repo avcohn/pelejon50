@@ -4,7 +4,7 @@
    חשוב: אחרי כל עדכון של קבצי האתר, מעלים את המספר ב-VERSION (למשל v2)
    כדי שהטלפונים יקבלו את הגרסה החדשה.
    ===================================================================== */
-const VERSION = 'b50-v1';
+const VERSION = 'b50-v2';
 const CORE = `${VERSION}-core`;
 const IMG = 'b50-img';
 const TILES = 'b50-tiles';
@@ -13,10 +13,10 @@ const CORE_FILES = [
   './', 'index.html', 'style.css', 'script.js', 'itinerary.js', 'manifest.json',
   'assets/vendor/leaflet/leaflet.js', 'assets/vendor/leaflet/leaflet.css',
   'assets/fonts/heebo-hebrew-wght-normal.woff2', 'assets/fonts/heebo-latin-wght-normal.woff2', 'assets/fonts/heebo-latin-ext-wght-normal.woff2',
-  'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/favicon-32.png', 'assets/icons/favicon.svg', 'assets/icons/apple-touch-icon.png'
+  'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/favicon-32.png', 'assets/icons/apple-touch-icon.png'
 ];
-// קבצי המיתוג: נשמרים אם קיימים, ולא מפילים את ההתקנה אם עוד לא הועלו
-const OPTIONAL = ['assets/berlin-hero.webp', 'assets/birthday-logo.webp'];
+// קבצי המיתוג (תמונת הפתיחה והלוגו, בשני גדלים)
+const OPTIONAL = ['assets/berlin-hero.webp', 'assets/berlin-hero-960.webp', 'assets/birthday-logo.webp', 'assets/birthday-logo-400.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

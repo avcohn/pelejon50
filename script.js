@@ -97,30 +97,28 @@
   const waHref = (text, hash) => 'https://wa.me/?text=' + encodeURIComponent(`${text}\n${shareLink(hash)}`);
   const waBtn = (text, hash, label) => `<a class="btn ${label ? 'btn-wa btn-sm' : 'btn-soft btn-sm btn-icon'}" href="${waHref(text, hash)}" ${ext} aria-label="שיתוף בוואטסאפ">${ic('message-circle')}${label || ''}</a>`;
 
-  /* ---------- brand images (hero photo + logo, never cropped) ---------- */
-  const brand = { hero: false, logo: false };
-  function probe(url) {
-    return new Promise((res) => {
-      if (!url) return res(false);
-      const im = new Image();
-      im.onload = () => res(im.naturalWidth > 0);
-      im.onerror = () => res(false);
-      im.src = url;
-    });
+  /* ---------- brand images: Avi's originals, always shown whole (never cropped or altered) ----------
+     The logo is white line-art on black, so it sits inside a black tile of the same colour, with
+     padding so that the tile's rounded corners never touch the picture. A file that fails to load
+     switches to the illustrated fallback (see the image error listener). */
+  const brand = { hero: !!T.brand.hero, logo: !!T.brand.logo };
+  function logoHTML(size = 96) {
+    if (!brand.logo) return `<svg viewBox="0 0 200 200" role="img" aria-label="סמל הטיול: 50"><use href="#logo-fallback"></use></svg>`;
+    const B = T.brand;
+    const set = B.logoSmall ? ` srcset="${esc(B.logoSmall)} 400w, ${esc(B.logo)} 1312w" sizes="${Math.round(size)}px"` : '';
+    return `<span class="logo-tile"><img src="${esc(B.logo)}"${set} width="1312" height="1199" alt="הלוגו הרשמי של הטיול: Pelejon's 50th · 50 YEARS - PERFECTLY ROASTED" decoding="async" data-brand="logo"></span>`;
   }
-  function logoHTML() {
-    return brand.logo
-      ? `<img src="${esc(T.brand.logo)}" alt="הלוגו הרשמי של הטיול" decoding="async">`
-      : `<svg viewBox="0 0 200 200" role="img" aria-label="סמל הטיול: 50"><use href="#logo-fallback"></use></svg>`;
-  }
+  const fillLogo = (el) => { el.innerHTML = logoHTML(+el.dataset.logo || 96); };
   function applyBrand() {
-    $$('[data-logo]').forEach((el) => { el.innerHTML = logoHTML(); });
+    $$('[data-logo]').forEach(fillLogo);
     const f = $('#heroFrame');
     if (f) f.innerHTML = heroInner();
   }
   function heroInner() {
-    if (brand.hero) return `<img class="brand-img" src="${esc(T.brand.hero)}" alt="תמונת המיתוג של הטיול: צחי מרים כוסית על רקע ברלין">`;
-    return skylineSVG();
+    if (!brand.hero) return skylineSVG();
+    const B = T.brand;
+    const set = B.heroSmall ? ` srcset="${esc(B.heroSmall)} 960w, ${esc(B.hero)} 1536w" sizes="(max-width: 900px) 100vw, 60vw"` : '';
+    return `<img class="brand-img" src="${esc(B.hero)}"${set} width="1536" height="1024" fetchpriority="high" decoding="async" data-brand="hero" alt="תמונת המיתוג: צחי מרים כוסית בבית קפה בברלין, מאחוריו שער ברנדנבורג ומגדל הטלוויזיה, והכיתוב הפלז'ון חוגג 50 בברלין">`;
   }
   function skylineSVG() {
     const conf = [[120, 90, '#D5A13B', 18], [250, 60, '#EC792D', -24], [330, 140, '#801C16', 40], [430, 70, '#D5A13B', -12], [740, 110, '#EC792D', 30], [70, 200, '#801C16', -30], [395, 210, '#D5A13B', 22], [760, 40, '#801C16', 8]]
@@ -370,7 +368,7 @@
     return `
     <section class="hero">
       <div class="hero-copy">
-        <span class="hero-logo" data-logo>${logoHTML()}</span>
+        <span class="hero-logo" data-logo="92">${logoHTML(92)}</span>
         <h1>${esc(T.meta.title)}</h1>
         <span class="hero-dates">${ic('calendar-days')}${esc(T.meta.dates)}</span>
         <p class="hero-tag">${esc(T.meta.tagline)}</p>
@@ -485,7 +483,7 @@
     if (u.link) extra.push(`<a class="btn btn-ghost btn-sm" href="${esc(u.link)}" ${ext}>${ic('external-link')}אתר המסעדה</a>`);
     return `<article class="card act bday ${done.has(a.id) ? 'is-done' : ''}" id="act-${a.id}" style="--c:${d.color}">
       <div class="bday-inner">
-        <div class="bday-logo" data-logo>${logoHTML()}</div>
+        <div class="bday-logo" data-logo="240">${logoHTML(240)}</div>
         <div class="bday-copy">
           <span class="bday-kicker">${ic('party-popper')} ארוחת ערב חגיגית · יום הולדת 50!</span>
           <h3>הפלז'ון חוגג 50!</h3>
@@ -1044,6 +1042,7 @@
   document.addEventListener('error', (e) => {
     const t = e.target;
     if (!t || t.tagName !== 'IMG') return;
+    if (t.dataset.brand) { brand[t.dataset.brand] = false; applyBrand(); return; }
     if (t.dataset.fallback && t.getAttribute('src') !== t.dataset.fallback) { t.src = t.dataset.fallback; return; }
     const p = t.closest('.ph'); if (p) p.classList.add('ph-failed');
     const s = t.closest('.lb-slide'); if (s) s.classList.add('failed');
@@ -1150,7 +1149,7 @@
     };
     const rows = (d) => d.activities.map((a) => { const x = extra(a); return `<tr><td class="t">${esc((a.time || '').replace('עד ', 'עד '))}</td><td><b>${rich(a.title)}</b>${x ? `<br><small>${rich(x)}</small>` : ''}</td></tr>`; }).join('');
     $('#print-root').innerHTML = `
-      <div class="p-head"><span class="p-logo">${logoHTML()}</span><div><h1>${esc(T.meta.title)}</h1><p>${esc(T.meta.dates)} · <bdi>${esc(T.meta.slogan)}</bdi></p></div></div>
+      <div class="p-head"><span class="p-logo">${logoHTML(64)}</span><div><h1>${esc(T.meta.title)}</h1><p>${esc(T.meta.dates)} · <bdi>${esc(T.meta.slogan)}</bdi></p></div></div>
       <div class="p-info">
         <div><b>טיסת הלוך:</b> ${rich('אל על LY2373, יום חמישי 14.1. המראה מתל אביב ב-16:45, נחיתה בברלין ב-20:15.')}</div>
         <div><b>טיסת חזור:</b> ${rich('אל על LY2374, יום ראשון 17.1. המראה מברלין ב-21:25, נחיתה בתל אביב ב-02:25 (יום שני 18.1).')}</div>
@@ -1158,7 +1157,7 @@
         <div><b>טלפון המלון:</b> <span class="num">${esc(T.hotel.phone)}</span></div>
       </div>
       ${T.days.map((d) => `<section class="p-day"><h2>יום ${d.dow} | ${d.dateLabel} · ${rich(d.title)}</h2><table>${rows(d)}</table>${(d.notes || []).map((n) => `<p><small>${rich(n)}</small></p>`).join('')}</section>`).join('')}
-      <div class="p-foot"><span>תכנון ועיצוב: ${esc(T.meta.designer)}</span><span>שעות הטיסות כפופות לאימות מול כרטיסי הטיסה</span></div>`;
+      <div class="p-foot"><span>${esc(T.meta.title)} · ${esc(T.meta.dates)}</span><span>שעות הטיסות כפופות לאימות מול כרטיסי הטיסה</span></div>`;
   }
   function doPrint() {
     buildPrint();
@@ -1201,13 +1200,9 @@
     const hotelNav = gNav(T.places.hotel.nav);
     $$('[data-hotel-nav]').forEach((a) => { a.href = hotelNav; });
     $$('[data-share-site]').forEach((a) => { a.href = waHref(`${T.meta.title} · ${T.meta.dates}\n${T.meta.tagline}`, ''); });
-    $$('[data-logo]').forEach((el) => { el.innerHTML = logoHTML(); });
+    $$('[data-logo]').forEach(fillLogo);
     window.addEventListener('hashchange', render);
     render();
-    Promise.all([probe(T.brand.hero), probe(T.brand.logo)]).then(([h, l]) => {
-      brand.hero = h; brand.logo = l;
-      if (h || l) applyBrand();
-    });
     netState();
     registerSW();
     setInterval(() => { updateCountdown(); updateClocks(); }, 1000);

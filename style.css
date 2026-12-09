@@ -1,9 +1,9 @@
 /* VOICE   occasion: a family birthday trip, festive and warm, with a wink
    IDEA    a private travel app crossed with a gold-foil invitation and real boarding passes
-   PICTURE the original branding photo, framed like a print (until it arrives: a gold "50" sun over Berlin)
+   PICTURE Avi's original branding image, whole and framed like a print; the official logo in a black tile, never cropped
    COLOUR  cream ground #FFFBF3, white cards, bordeaux #801C16 leads, gold #D5A13B foil, orange #EC792D spark, ink #292421
    TYPE    Heebo variable: 800 for display, 400/500 for text
-   LAYOUT  desktop: sticky top bar, hero = title beside the framed photo; phone: app bar + bottom tabs, photo first */
+   LAYOUT  desktop: sticky top bar, hero = framed image first (right), title beside it; phone: app bar + bottom tabs, image first */
 
 @font-face { font-family: 'Heebo'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(assets/fonts/heebo-hebrew-wght-normal.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: 'Heebo'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(assets/fonts/heebo-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -46,8 +46,12 @@ bdi { unicode-bidi: isolate; }
 /* ---------- top bar ---------- */
 .topbar { position: sticky; top: 0; z-index: 40; height: var(--top-h); display: flex; align-items: center; gap: 18px; padding: 0 var(--gutter); background: rgba(255, 251, 243, .88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
-.brand-logo { width: 44px; height: 44px; display: grid; place-items: center; }
-.brand-logo img, .brand-logo svg { width: 44px; height: 44px; object-fit: contain; }
+.brand-logo { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.brand-logo > svg { width: 44px; height: 44px; }
+/* the official logo is white line-art on black: it sits whole inside a black tile of the same colour.
+   The padding keeps the rounded corners clear of the picture, so no part of the logo is ever hidden. */
+.logo-tile { display: grid; place-items: center; width: 100%; height: 100%; padding: 6%; border-radius: 20%; background: #000; box-shadow: 0 0 0 1.5px var(--gold), 0 4px 10px rgba(41, 36, 33, .16); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.logo-tile img { width: 100%; height: 100%; object-fit: contain; }
 .brand-text { display: grid; line-height: 1.15; }
 .brand-text b { font-size: 17px; font-weight: 800; }
 .brand-text small { font-size: 13px; color: var(--muted); }
@@ -121,11 +125,11 @@ main, main:focus, main:focus-visible { outline: none; }
 .ph.contain > img { object-fit: contain; background: #F3EEE6; }
 
 /* ---------- hero ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-areas: "copy media"; gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(18px, 3vw, 40px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); grid-template-areas: "media copy"; gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(18px, 3vw, 40px); }
 .hero-copy { grid-area: copy; display: grid; gap: 14px; justify-items: start; }
 .hero-media { grid-area: media; }
-.hero-logo { width: 92px; height: 92px; }
-.hero-logo img, .hero-logo svg { width: 92px; height: 92px; object-fit: contain; }
+.hero-logo { width: 92px; height: 92px; flex: none; }
+.hero-logo > svg { width: 92px; height: 92px; }
 .hero h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 850; line-height: 1.04; }
 .hero-dates { width: fit-content; display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--bord); }
 .hero-tag { font-size: clamp(18px, 1.7vw, 21px); color: var(--ink); max-width: 30ch; }
@@ -135,7 +139,7 @@ main, main:focus, main:focus-visible { outline: none; }
 .frame::before, .frame::after { content: ''; position: absolute; width: 46px; height: 46px; border: 2px solid var(--gold); pointer-events: none; }
 .frame::before { top: -7px; right: -7px; border-left: 0; border-bottom: 0; border-radius: 0 16px 0 0; }
 .frame::after { bottom: -7px; left: -7px; border-right: 0; border-top: 0; border-radius: 0 0 0 16px; }
-.frame img.brand-img { width: 100%; height: auto; }
+.frame img.brand-img { width: 100%; height: auto; border-radius: 12px; background: var(--cream); }  /* whole image, natural ratio */
 .frame .skyline { display: block; width: 100%; height: auto; border-radius: 16px; }
 .frame-cap { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
 
@@ -332,8 +336,9 @@ main, main:focus, main:focus-visible { outline: none; }
 .bday { position: relative; overflow: hidden; padding: clamp(22px, 3.4vw, 40px); border: 0; color: var(--ink); background: radial-gradient(130% 90% at 50% 0%, #FFFDF8 0%, #FFF4DC 60%, #F8E5BC 100%); box-shadow: 0 0 0 2px var(--gold), 0 0 0 7px #FFF8E8, 0 0 0 8px var(--gold), var(--shadow-lg); margin: 6px 4px 10px; }
 .bday::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .9; background-image: radial-gradient(circle at 8% 14%, #D5A13B 0 3px, transparent 4px), radial-gradient(circle at 22% 78%, #EC792D 0 3px, transparent 4px), radial-gradient(circle at 88% 22%, #801C16 0 3px, transparent 4px), radial-gradient(circle at 70% 88%, #D5A13B 0 2.5px, transparent 3.5px), radial-gradient(circle at 46% 8%, #EC792D 0 2px, transparent 3px), radial-gradient(circle at 94% 64%, #D5A13B 0 2px, transparent 3px), radial-gradient(circle at 4% 52%, #801C16 0 2px, transparent 3px); }
 .bday-inner { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 34px); align-items: center; }
-.bday-logo { width: clamp(130px, 16vw, 190px); aspect-ratio: 1; display: grid; place-items: center; }
-.bday-logo img, .bday-logo svg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(92, 19, 15, .25)); }
+.bday-logo { width: clamp(160px, 20vw, 240px); aspect-ratio: 1; display: grid; place-items: center; }
+.bday-logo > svg { width: 100%; height: 100%; filter: drop-shadow(0 12px 18px rgba(92, 19, 15, .25)); }
+.bday-logo .logo-tile { box-shadow: 0 0 0 2px var(--gold), 0 0 0 7px #FFF8E8, 0 0 0 8.5px var(--gold), 0 18px 30px rgba(92, 19, 15, .3); }
 .bday-copy { display: grid; gap: 10px; justify-items: start; }
 .bday-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-ink); font-weight: 800; }
 .bday h3 { font-size: clamp(34px, 5vw, 58px); font-weight: 900; color: var(--bord); line-height: 1; }
@@ -539,7 +544,8 @@ select { font: inherit; font-size: 16px; min-height: 46px; padding: 0 12px; bord
 .foot-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr); gap: 28px 40px; }
 .foot-brand { display: flex; gap: 18px; align-items: center; }
 .foot-logo { width: 96px; height: 96px; flex: none; }
-.foot-logo img, .foot-logo svg { width: 96px; height: 96px; object-fit: contain; }
+.foot-logo > svg { width: 96px; height: 96px; }
+.foot-logo .logo-tile { box-shadow: 0 0 0 1.5px #F1C665, 0 8px 18px rgba(0, 0, 0, .3); }
 .foot-title { font-size: 24px; font-weight: 850; }
 .foot-dates { color: #F1C665; font-weight: 700; }
 .foot-slogan { margin-top: 6px; font-weight: 800; letter-spacing: .06em; font-size: 13px; color: #F7DFA6; }
@@ -663,6 +669,8 @@ body.lb-open { overflow: hidden; }
   .act-head { grid-template-columns: minmax(0, 1fr) auto; }
   .act-ic { display: none; }
   .act h3 { font-size: 18.5px; }
+  .bday h3 { font-size: clamp(30px, 9vw, 38px); }
+  .hero-logo, .hero-logo > svg { width: 80px; height: 80px; }
   .bday-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .bday-copy { justify-items: center; }
   .stop { grid-template-columns: 84px minmax(0, 1fr); }
@@ -691,7 +699,8 @@ body.lb-open { overflow: hidden; }
   .print-root { display: block !important; color: #000; font-size: 11.5pt; line-height: 1.45; }
   .p-head { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #801C16; padding-bottom: 10px; margin-bottom: 12px; }
   .p-logo { width: 64px; height: 64px; }
-  .p-logo img, .p-logo svg { width: 64px; height: 64px; object-fit: contain; }
+  .p-logo > svg { width: 64px; height: 64px; }
+  .p-logo .logo-tile { box-shadow: none; }
   .p-head h1 { font-size: 22pt; color: #801C16; }
   .p-head p { margin: 2px 0 0; }
   .p-info { display: grid; gap: 4px; margin-bottom: 10px; font-size: 10.5pt; }

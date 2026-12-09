@@ -33,14 +33,15 @@ window.TRIP = {
     // תחילת הטיול לספירה לאחור: 14.1.2027 12:00 שעון ישראל (UTC+2)
     countdownTarget: '2027-01-14T12:00:00+02:00',
     // כתובת האתר ב-GitHub Pages (לשיתוף בוואטסאפ מתוך תצוגה מקדימה)
-    siteUrl: 'https://avcohn.github.io/berlin50/',
-    designer: 'אבי כהן'
+    siteUrl: 'https://avcohn.github.io/berlin50/'
   },
 
-  /* ----- 3. קבצי המיתוג (לא לשנות, לא לחתוך) ----------------------- */
+  /* ----- 3. קבצי המיתוג (מוצגים תמיד בשלמותם: לא לשנות, לא לחתוך) ---- */
   brand: {
-    hero: 'assets/berlin-hero.webp',
-    logo: 'assets/birthday-logo.webp'
+    hero: 'assets/berlin-hero.webp',          // 1536x1024, התמונה המקורית
+    heroSmall: 'assets/berlin-hero-960.webp', // אותה תמונה בגודל קטן יותר, לטלפונים
+    logo: 'assets/birthday-logo.webp',        // 1312x1199, הלוגו המקורי
+    logoSmall: 'assets/birthday-logo-400.webp'
   },
 
   /* ----- 4. תמונות (ויקישיתוף, רישיונות חופשיים · קרדיטים בעמוד "קרדיטים") */
